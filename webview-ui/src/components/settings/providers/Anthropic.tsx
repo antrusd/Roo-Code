@@ -102,6 +102,12 @@ export const Anthropic = ({ apiConfiguration, setApiConfigurationField }: Anthro
 					</div>
 				</div>
 			)}
+
+			<Checkbox
+				checked={apiConfiguration?.githubXInitiator ?? false}
+				onChange={handleInputChange("githubXInitiator", noTransform)}>
+				{t("settings:modelInfo.githubXInitiator")}
+			</Checkbox>
 		</>
 	)
 }
