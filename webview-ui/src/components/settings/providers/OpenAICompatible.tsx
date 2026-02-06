@@ -199,6 +199,12 @@ export const OpenAICompatible = ({
 				)}
 			</div>
 
+			<Checkbox
+				checked={apiConfiguration?.githubXInitiator ?? false}
+				onChange={handleInputChange("githubXInitiator", noTransform)}>
+				{t("settings:modelInfo.githubXInitiator")}
+			</Checkbox>
+
 			{/* Custom Headers UI */}
 			<div className="mb-4">
 				<div className="flex justify-between items-center mb-2">
