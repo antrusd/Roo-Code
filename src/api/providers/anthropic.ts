@@ -145,6 +145,13 @@ export class AnthropicHandler extends BaseProvider implements SingleCompletionHa
 							// https://github.com/anthropics/anthropic-sdk-typescript?tab=readme-ov-file#default-headers
 							// https://github.com/anthropics/anthropic-sdk-typescript/commit/c920b77fc67bd839bfeb6716ceab9d7c9bbe7393
 
+							const headers: Record<string, string> = {}
+
+							// Add GitHub X-Initiator header if enabled
+							if (this.options.githubXInitiator) {
+								headers["X-Initiator"] = messages.length === 1 ? "user" : "agent"
+							}
+
 							// Then check for models that support prompt caching
 							switch (modelId) {
 								case "claude-sonnet-4-6":
@@ -161,9 +168,10 @@ export class AnthropicHandler extends BaseProvider implements SingleCompletionHa
 								case "claude-haiku-4-5-20251001":
 								case "claude-3-haiku-20240307":
 									betas.push("prompt-caching-2024-07-31")
-									return { headers: { "anthropic-beta": betas.join(",") } }
+									headers["anthropic-beta"] = betas.join(",")
+									return { headers }
 								default:
-									return undefined
+									return Object.keys(headers).length > 0 ? { headers } : undefined
 							}
 						})(),
 					)
@@ -181,16 +189,22 @@ export class AnthropicHandler extends BaseProvider implements SingleCompletionHa
 				break
 			}
 			default: {
-				try {
-					stream = (await this.client.messages.create({
-						model: modelId,
-						max_tokens: maxTokens ?? ANTHROPIC_DEFAULT_MAX_TOKENS,
-						temperature,
-						system: [{ text: systemPrompt, type: "text" }],
-						messages: sanitizedMessages,
-						stream: true,
-						...nativeToolParams,
-					})) as any
+					try {
+						const requestOptions: Anthropic.RequestOptions | undefined = this.options.githubXInitiator
+							? { headers: { "X-Initiator": messages.length === 1 ? "user" : "agent" } }
+							: undefined
+						stream = (await this.client.messages.create(
+							{
+								model: modelId,
+								max_tokens: maxTokens ?? ANTHROPIC_DEFAULT_MAX_TOKENS,
+								temperature,
+								system: [{ text: systemPrompt, type: "text" }],
+								messages: sanitizedMessages,
+								stream: true,
+								...nativeToolParams,
+							},
+							requestOptions,
+						)) as any
 				} catch (error) {
 					TelemetryService.instance.captureException(
 						new ApiProviderError(
@@ -384,14 +398,21 @@ export class AnthropicHandler extends BaseProvider implements SingleCompletionHa
 
 		let message
 		try {
-			message = await this.client.messages.create({
-				model,
-				max_tokens: ANTHROPIC_DEFAULT_MAX_TOKENS,
-				thinking: undefined,
-				temperature,
-				messages: [{ role: "user", content: prompt }],
-				stream: false,
-			})
+			// completePrompt is always a single user message, so X-Initiator is always "user"
+			const requestOptions: Anthropic.RequestOptions | undefined = this.options.githubXInitiator
+				? { headers: { "X-Initiator": "user" } }
+				: undefined
+			message = await this.client.messages.create(
+				{
+					model,
+					max_tokens: ANTHROPIC_DEFAULT_MAX_TOKENS,
+					thinking: undefined,
+					temperature,
+					messages: [{ role: "user", content: prompt }],
+					stream: false,
+				},
+				requestOptions,
+			)
 		} catch (error) {
 			TelemetryService.instance.captureException(
 				new ApiProviderError(
