@@ -1,5 +1,9 @@
 # Roo Code Changelog
 
+## [103.47.2] - 2026-02-06
+
+- Bump version + 100 to avoid update by upstream
+
 ## [3.47.2] - 2026-02-05
 
 - Add support for .agents/skills directory (PR #11181 by @roomote)
