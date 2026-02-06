@@ -169,9 +169,15 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 
 			let stream
 			try {
+				const openAiRequestOptions: OpenAI.RequestOptions = {
+					...(isAzureAiInference ? { path: OPENAI_AZURE_AI_INFERENCE_PATH } : {}),
+				}
+				if (this.options.githubXInitiator) {
+					openAiRequestOptions.headers = { "X-Initiator": messages.length === 1 ? "user" : "agent" }
+				}
 				stream = await this.client.chat.completions.create(
 					requestOptions,
-					isAzureAiInference ? { path: OPENAI_AZURE_AI_INFERENCE_PATH } : {},
+					openAiRequestOptions,
 				)
 			} catch (error) {
 				throw handleOpenAIError(error, this.providerName)
@@ -237,9 +243,15 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 
 			let response
 			try {
+				const openAiRequestOptions: OpenAI.RequestOptions = {
+					...(this._isAzureAiInference(modelUrl) ? { path: OPENAI_AZURE_AI_INFERENCE_PATH } : {}),
+				}
+				if (this.options.githubXInitiator) {
+					openAiRequestOptions.headers = { "X-Initiator": messages.length === 1 ? "user" : "agent" }
+				}
 				response = await this.client.chat.completions.create(
 					requestOptions,
-					this._isAzureAiInference(modelUrl) ? { path: OPENAI_AZURE_AI_INFERENCE_PATH } : {},
+					openAiRequestOptions,
 				)
 			} catch (error) {
 				throw handleOpenAIError(error, this.providerName)
@@ -302,9 +314,15 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 
 			let response
 			try {
+				const openAiRequestOptions: OpenAI.RequestOptions = {
+					...(isAzureAiInference ? { path: OPENAI_AZURE_AI_INFERENCE_PATH } : {}),
+				}
+				if (this.options.githubXInitiator) {
+					openAiRequestOptions.headers = { "X-Initiator": requestOptions.messages.length === 1 ? "user" : "agent" }
+				}
 				response = await this.client.chat.completions.create(
 					requestOptions,
-					isAzureAiInference ? { path: OPENAI_AZURE_AI_INFERENCE_PATH } : {},
+					openAiRequestOptions,
 				)
 			} catch (error) {
 				throw handleOpenAIError(error, this.providerName)
@@ -358,9 +376,15 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 
 			let stream
 			try {
+				const openAiRequestOptions: OpenAI.RequestOptions = {
+					...(methodIsAzureAiInference ? { path: OPENAI_AZURE_AI_INFERENCE_PATH } : {}),
+				}
+				if (this.options.githubXInitiator) {
+					openAiRequestOptions.headers = { "X-Initiator": requestOptions.messages.length === 1 ? "user" : "agent" }
+				}
 				stream = await this.client.chat.completions.create(
 					requestOptions,
-					methodIsAzureAiInference ? { path: OPENAI_AZURE_AI_INFERENCE_PATH } : {},
+					openAiRequestOptions,
 				)
 			} catch (error) {
 				throw handleOpenAIError(error, this.providerName)
@@ -392,9 +416,15 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 
 			let response
 			try {
+				const openAiRequestOptions: OpenAI.RequestOptions = {
+					...(methodIsAzureAiInference ? { path: OPENAI_AZURE_AI_INFERENCE_PATH } : {}),
+				}
+				if (this.options.githubXInitiator) {
+					openAiRequestOptions.headers = { "X-Initiator": requestOptions.messages.length === 1 ? "user" : "agent" }
+				}
 				response = await this.client.chat.completions.create(
 					requestOptions,
-					methodIsAzureAiInference ? { path: OPENAI_AZURE_AI_INFERENCE_PATH } : {},
+					openAiRequestOptions,
 				)
 			} catch (error) {
 				throw handleOpenAIError(error, this.providerName)
