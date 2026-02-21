@@ -1,5 +1,12 @@
 # Roo Code Changelog
 
+## 103.50.3
+
+- Bump version + 100 to avoid update by upstream
+- Add LSP tool group with lsp_hover and lsp_implementation tools
+- Anthropic: add github x-initiator header
+- OpenAI Compatible: add github x-initiator header
+
 ## 3.50.3
 
 ### Patch Changes
