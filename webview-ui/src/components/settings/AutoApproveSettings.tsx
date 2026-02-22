@@ -28,6 +28,9 @@ type AutoApproveSettingsProps = HTMLAttributes<HTMLDivElement> & {
 	alwaysAllowModeSwitch?: boolean
 	alwaysAllowSubtasks?: boolean
 	alwaysAllowExecute?: boolean
+	alwaysAllowLsp?: boolean
+	alwaysAllowLspHover?: boolean
+	alwaysAllowLspImplementation?: boolean
 	alwaysAllowFollowupQuestions?: boolean
 	followupAutoApproveTimeoutMs?: number
 	allowedCommands?: string[]
@@ -44,6 +47,9 @@ type AutoApproveSettingsProps = HTMLAttributes<HTMLDivElement> & {
 		| "alwaysAllowModeSwitch"
 		| "alwaysAllowSubtasks"
 		| "alwaysAllowExecute"
+		| "alwaysAllowLsp"
+		| "alwaysAllowLspHover"
+		| "alwaysAllowLspImplementation"
 		| "alwaysAllowFollowupQuestions"
 		| "followupAutoApproveTimeoutMs"
 		| "allowedCommands"
@@ -63,6 +69,9 @@ export const AutoApproveSettings = ({
 	alwaysAllowModeSwitch,
 	alwaysAllowSubtasks,
 	alwaysAllowExecute,
+	alwaysAllowLsp,
+	alwaysAllowLspHover,
+	alwaysAllowLspImplementation,
 	alwaysAllowFollowupQuestions,
 	followupAutoApproveTimeoutMs = 60000,
 	allowedCommands,
@@ -156,6 +165,7 @@ export const AutoApproveSettings = ({
 						alwaysAllowModeSwitch={alwaysAllowModeSwitch}
 						alwaysAllowSubtasks={alwaysAllowSubtasks}
 						alwaysAllowExecute={alwaysAllowExecute}
+						alwaysAllowLsp={alwaysAllowLsp}
 						alwaysAllowFollowupQuestions={alwaysAllowFollowupQuestions}
 						onToggle={(key, value) => setCachedStateField(key, value)}
 					/>
@@ -235,6 +245,47 @@ export const AutoApproveSettings = ({
 							</VSCodeCheckbox>
 							<div className="text-vscode-descriptionForeground text-sm mt-1 mb-3">
 								{t("settings:autoApprove.write.protected.description")}
+							</div>
+						</SearchableSetting>
+					</div>
+				)}
+
+				{alwaysAllowLsp && (
+					<div className="flex flex-col gap-3 pl-3 border-l-2 border-vscode-button-background">
+						<div className="flex items-center gap-4 font-bold">
+							<span className="codicon codicon-symbol-reference" />
+							<div>{t("settings:autoApprove.lsp.label")}</div>
+						</div>
+						<SearchableSetting
+							settingId="auto-approve-lsp-hover"
+							section="autoApprove"
+							label={t("settings:autoApprove.lsp.hover.label")}>
+							<VSCodeCheckbox
+								checked={alwaysAllowLspHover !== false}
+								onChange={(e: any) => setCachedStateField("alwaysAllowLspHover", e.target.checked)}
+								data-testid="always-allow-lsp-hover-checkbox">
+								<span className="font-medium">{t("settings:autoApprove.lsp.hover.label")}</span>
+							</VSCodeCheckbox>
+							<div className="text-vscode-descriptionForeground text-sm mt-1">
+								{t("settings:autoApprove.lsp.hover.description")}
+							</div>
+						</SearchableSetting>
+						<SearchableSetting
+							settingId="auto-approve-lsp-implementation"
+							section="autoApprove"
+							label={t("settings:autoApprove.lsp.implementation.label")}>
+							<VSCodeCheckbox
+								checked={alwaysAllowLspImplementation !== false}
+								onChange={(e: any) =>
+									setCachedStateField("alwaysAllowLspImplementation", e.target.checked)
+								}
+								data-testid="always-allow-lsp-implementation-checkbox">
+								<span className="font-medium">
+									{t("settings:autoApprove.lsp.implementation.label")}
+								</span>
+							</VSCodeCheckbox>
+							<div className="text-vscode-descriptionForeground text-sm mt-1">
+								{t("settings:autoApprove.lsp.implementation.description")}
 							</div>
 						</SearchableSetting>
 					</div>

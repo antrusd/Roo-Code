@@ -13,6 +13,7 @@ export function useAutoApprovalToggles() {
 		alwaysAllowMcp,
 		alwaysAllowModeSwitch,
 		alwaysAllowSubtasks,
+		alwaysAllowLsp,
 		alwaysAllowFollowupQuestions,
 	} = useExtensionState()
 
@@ -24,6 +25,7 @@ export function useAutoApprovalToggles() {
 			alwaysAllowMcp,
 			alwaysAllowModeSwitch,
 			alwaysAllowSubtasks,
+			alwaysAllowLsp,
 			alwaysAllowFollowupQuestions,
 		}),
 		[
@@ -33,6 +35,7 @@ export function useAutoApprovalToggles() {
 			alwaysAllowMcp,
 			alwaysAllowModeSwitch,
 			alwaysAllowSubtasks,
+			alwaysAllowLsp,
 			alwaysAllowFollowupQuestions,
 		],
 	)

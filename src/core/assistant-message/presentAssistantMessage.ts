@@ -37,6 +37,8 @@ import { generateImageTool } from "../tools/GenerateImageTool"
 import { applyDiffTool as applyDiffToolClass } from "../tools/ApplyDiffTool"
 import { isValidToolName, validateToolUse } from "../tools/validateToolUse"
 import { codebaseSearchTool } from "../tools/CodebaseSearchTool"
+import { lspHoverTool } from "../tools/LspHoverTool"
+import { lspImplementationTool } from "../tools/LspImplementationTool"
 
 import { formatResponse } from "../prompts/responses"
 import { sanitizeToolUseId } from "../../utils/tool-id"
@@ -383,6 +385,10 @@ export async function presentAssistantMessage(cline: Task) {
 						return `[${block.name} for '${block.params.skill}'${block.params.args ? ` with args: ${block.params.args}` : ""}]`
 					case "generate_image":
 						return `[${block.name} for '${block.params.path}']`
+					case "lsp_hover":
+						return `[${block.name} for '${block.params.filename}' at ${block.params.line}:${block.params.character}]`
+					case "lsp_implementation":
+						return `[${block.name} for '${block.params.filename}' at ${block.params.line}:${block.params.character}]`
 					default:
 						return `[${block.name}]`
 				}
@@ -844,6 +850,20 @@ export async function presentAssistantMessage(cline: Task) {
 				case "generate_image":
 					await checkpointSaveAndMark(cline)
 					await generateImageTool.handle(cline, block as ToolUse<"generate_image">, {
+						askApproval,
+						handleError,
+						pushToolResult,
+					})
+					break
+				case "lsp_hover":
+					await lspHoverTool.handle(cline, block as ToolUse<"lsp_hover">, {
+						askApproval,
+						handleError,
+						pushToolResult,
+					})
+					break
+				case "lsp_implementation":
+					await lspImplementationTool.handle(cline, block as ToolUse<"lsp_implementation">, {
 						askApproval,
 						handleError,
 						pushToolResult,

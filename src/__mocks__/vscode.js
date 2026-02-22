@@ -54,6 +54,11 @@ export const workspace = {
 		writeFile: () => Promise.resolve(),
 		stat: () => Promise.resolve({ type: 1, ctime: 0, mtime: 0, size: 0 }),
 	},
+	openTextDocument: () => Promise.resolve(null),
+	asRelativePath: (pathOrUri, includeWorkspaceFolder) => {
+		const p = typeof pathOrUri === "string" ? pathOrUri : pathOrUri.fsPath || pathOrUri.path
+		return p
+	},
 }
 
 export const window = {
@@ -111,6 +116,15 @@ export const Range = mockRange
 export const Position = mockPosition
 export const Selection = mockSelection
 export const Disposable = mockDisposable
+export const MarkdownString = class {
+	constructor(value = "", supportThemeIcons = false) {
+		this.value = value
+		this.isTrusted = false
+		this.supportThemeIcons = supportThemeIcons
+		this.supportHtml = false
+	}
+}
+
 export const ThemeIcon = class {
 	constructor(id) {
 		this.id = id
@@ -164,6 +178,7 @@ export default {
 	Position,
 	Selection,
 	Disposable,
+	MarkdownString,
 	ThemeIcon,
 	FileType,
 	DiagnosticSeverity,

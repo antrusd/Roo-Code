@@ -627,6 +627,17 @@ export class NativeToolCallParser {
 				}
 				break
 
+			case "lsp_hover":
+			case "lsp_implementation":
+				if (partialArgs.filename !== undefined) {
+					nativeArgs = {
+						filename: partialArgs.filename,
+						line: partialArgs.line,
+						character: partialArgs.character,
+					}
+				}
+				break
+
 			case "new_task":
 				if (partialArgs.mode !== undefined || partialArgs.message !== undefined) {
 					nativeArgs = {
@@ -982,6 +993,17 @@ export class NativeToolCallParser {
 							mode: args.mode,
 							message: args.message,
 							todos: args.todos,
+						} as NativeArgsFor<TName>
+					}
+					break
+
+				case "lsp_hover":
+				case "lsp_implementation":
+					if (args.filename !== undefined) {
+						nativeArgs = {
+							filename: args.filename,
+							line: args.line,
+							character: args.character,
 						} as NativeArgsFor<TName>
 					}
 					break

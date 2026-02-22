@@ -23,6 +23,7 @@ describe("AutoApproveToggle", () => {
 		alwaysAllowModeSwitch: true,
 		alwaysAllowSubtasks: false,
 		alwaysAllowExecute: true,
+		alwaysAllowLsp: false,
 		alwaysAllowFollowupQuestions: false,
 		onToggle: mockOnToggle,
 	}

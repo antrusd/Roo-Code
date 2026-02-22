@@ -264,6 +264,9 @@ export type ExtensionState = Pick<
 	| "alwaysAllowSubtasks"
 	| "alwaysAllowFollowupQuestions"
 	| "alwaysAllowExecute"
+	| "alwaysAllowLsp"
+	| "alwaysAllowLspHover"
+	| "alwaysAllowLspImplementation"
 	| "followupAutoApproveTimeoutMs"
 	| "allowedCommands"
 	| "deniedCommands"
@@ -778,6 +781,8 @@ export interface ClineSayTool {
 		| "runSlashCommand"
 		| "updateTodoList"
 		| "skill"
+		| "lspHover"
+		| "lspImplementation"
 	path?: string
 	// For readCommandOutput
 	readStart?: number

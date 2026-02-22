@@ -20,6 +20,8 @@ import searchFiles from "./search_files"
 import switchMode from "./switch_mode"
 import updateTodoList from "./update_todo_list"
 import writeToFile from "./write_to_file"
+import lspHover from "./lsp_hover"
+import lspImplementation from "./lsp_implementation"
 
 export { getMcpServerTools } from "./mcp_server"
 export { convertOpenAIToolToAnthropic, convertOpenAIToolsToAnthropic } from "./converters"
@@ -68,6 +70,8 @@ export function getNativeTools(options: NativeToolsOptions = {}): OpenAI.Chat.Ch
 		switchMode,
 		updateTodoList,
 		writeToFile,
+		lspHover,
+		lspImplementation,
 	] satisfies OpenAI.Chat.ChatCompletionTool[]
 }
 

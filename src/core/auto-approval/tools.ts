@@ -15,3 +15,7 @@ export function isReadOnlyToolAction(tool: ClineSayTool): boolean {
 		"runSlashCommand",
 	].includes(tool.tool)
 }
+
+export function isLspToolAction(tool: ClineSayTool): boolean {
+	return ["lspHover", "lspImplementation"].includes(tool.tool)
+}

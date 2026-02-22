@@ -81,6 +81,9 @@ export const toolParamNames = [
 	// read_file legacy format parameter (backward compatibility)
 	"files",
 	"line_ranges",
+	// LSP tool parameters
+	"filename", // lsp_hover and lsp_implementation parameter
+	"character", // lsp_hover and lsp_implementation parameter
 ] as const
 
 export type ToolParamName = (typeof toolParamNames)[number]
@@ -116,6 +119,8 @@ export type NativeToolArgs = {
 	update_todo_list: { todos: string }
 	use_mcp_tool: { server_name: string; tool_name: string; arguments?: Record<string, unknown> }
 	write_to_file: { path: string; content: string }
+	lsp_hover: { filename: string; line: number; character: number }
+	lsp_implementation: { filename: string; line: number; character: number }
 	// Add more tools as they are migrated to native protocol
 }
 
@@ -258,6 +263,16 @@ export interface GenerateImageToolUse extends ToolUse<"generate_image"> {
 	params: Partial<Pick<Record<ToolParamName, string>, "prompt" | "path" | "image">>
 }
 
+export interface LspHoverToolUse extends ToolUse<"lsp_hover"> {
+	name: "lsp_hover"
+	params: Partial<Pick<Record<ToolParamName, string>, "filename" | "line" | "character">>
+}
+
+export interface LspImplementationToolUse extends ToolUse<"lsp_implementation"> {
+	name: "lsp_implementation"
+	params: Partial<Pick<Record<ToolParamName, string>, "filename" | "line" | "character">>
+}
+
 // Define tool group configuration
 export type ToolGroupConfig = {
 	tools: readonly string[]
@@ -290,6 +305,8 @@ export const TOOL_DISPLAY_NAMES: Record<ToolName, string> = {
 	skill: "load skill",
 	generate_image: "generate images",
 	custom_tool: "use custom tools",
+	lsp_hover: "get LSP hover information",
+	lsp_implementation: "go to implementation",
 } as const
 
 // Define available tool groups.
@@ -310,6 +327,9 @@ export const TOOL_GROUPS: Record<ToolGroup, ToolGroupConfig> = {
 	modes: {
 		tools: ["switch_mode", "new_task"],
 		alwaysAvailable: true,
+	},
+	lsp: {
+		tools: ["lsp_hover", "lsp_implementation"],
 	},
 }
 

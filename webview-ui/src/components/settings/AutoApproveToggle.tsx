@@ -12,6 +12,7 @@ type AutoApproveToggles = Pick<
 	| "alwaysAllowModeSwitch"
 	| "alwaysAllowSubtasks"
 	| "alwaysAllowExecute"
+	| "alwaysAllowLsp"
 	| "alwaysAllowFollowupQuestions"
 >
 
@@ -67,6 +68,13 @@ export const autoApproveSettingsConfig: Record<AutoApproveSetting, AutoApproveCo
 		descriptionKey: "settings:autoApprove.execute.description",
 		icon: "terminal",
 		testId: "always-allow-execute-toggle",
+	},
+	alwaysAllowLsp: {
+		key: "alwaysAllowLsp",
+		labelKey: "settings:autoApprove.lsp.label",
+		descriptionKey: "settings:autoApprove.lsp.description",
+		icon: "symbol-reference",
+		testId: "always-allow-lsp-toggle",
 	},
 	alwaysAllowFollowupQuestions: {
 		key: "alwaysAllowFollowupQuestions",

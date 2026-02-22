@@ -9,7 +9,7 @@ import {
 
 import { ClineAskResponse } from "../../shared/WebviewMessage"
 
-import { isWriteToolAction, isReadOnlyToolAction } from "./tools"
+import { isWriteToolAction, isReadOnlyToolAction, isLspToolAction } from "./tools"
 import { isMcpToolAlwaysAllowed } from "./mcp"
 import { getCommandDecision } from "./commands"
 
@@ -21,6 +21,7 @@ export type AutoApprovalState =
 	| "alwaysAllowModeSwitch"
 	| "alwaysAllowSubtasks"
 	| "alwaysAllowExecute"
+	| "alwaysAllowLsp"
 	| "alwaysAllowFollowupQuestions"
 
 // Some of these actions have additional settings associated with them.
@@ -29,6 +30,8 @@ export type AutoApprovalStateOptions =
 	| "alwaysAllowReadOnlyOutsideWorkspace" // For `alwaysAllowReadOnly`.
 	| "alwaysAllowWriteOutsideWorkspace" // For `alwaysAllowWrite`.
 	| "alwaysAllowWriteProtected"
+	| "alwaysAllowLspHover" // For `alwaysAllowLsp`.
+	| "alwaysAllowLspImplementation" // For `alwaysAllowLsp`.
 	| "followupAutoApproveTimeoutMs" // For `alwaysAllowFollowupQuestions`.
 	| "mcpServers" // For `alwaysAllowMcp`.
 	| "allowedCommands" // For `alwaysAllowExecute`.
@@ -168,6 +171,20 @@ export async function checkAutoApproval({
 				(!isOutsideWorkspace || state.alwaysAllowReadOnlyOutsideWorkspace === true)
 				? { decision: "approve" }
 				: { decision: "ask" }
+		}
+
+		if (isLspToolAction(tool)) {
+			if (state.alwaysAllowLsp !== true) {
+				return { decision: "ask" }
+			}
+			// Check per-tool LSP flags (default to true if not explicitly set to false)
+			if (tool.tool === "lspHover" && state.alwaysAllowLspHover === false) {
+				return { decision: "ask" }
+			}
+			if (tool.tool === "lspImplementation" && state.alwaysAllowLspImplementation === false) {
+				return { decision: "ask" }
+			}
+			return { decision: "approve" }
 		}
 
 		if (isWriteToolAction(tool)) {
